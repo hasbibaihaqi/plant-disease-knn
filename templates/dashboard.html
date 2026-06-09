@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-gradient">Dashboard Metrik</h2>
+        <p class="text-muted">Statistik Dataset dan Evaluasi Model K-Nearest Neighbors</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="glass-panel text-center h-100 p-4 dashboard-card">
+            <i class="fas fa-bullseye fa-3x text-success mb-3 pulse-anim"></i>
+            <h3 class="fw-bold">94.5%</h3>
+            <p class="text-muted">Akurasi Model (K=5)</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="glass-panel text-center h-100 p-4 dashboard-card">
+            <i class="fas fa-database fa-3x text-success mb-3 pulse-anim"></i>
+            <h3 class="fw-bold">{{ total_predictions }}</h3>
+            <p class="text-muted">Total Prediksi User</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="glass-panel text-center h-100 p-4 dashboard-card">
+            <i class="fas fa-layer-group fa-3x text-success mb-3 pulse-anim"></i>
+            <h3 class="fw-bold">10</h3>
+            <p class="text-muted">Kategori Penyakit Dikenali</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="glass-panel h-100">
+            <h5 class="mb-4 text-center border-bottom border-secondary pb-2">Distribusi Hasil Prediksi</h5>
+            <div class="chart-container" style="position: relative; height:300px; width:100%">
+                <canvas id="datasetChart"></canvas>
+            </div>
+            {% if total_predictions == 0 %}
+            <p class="text-center text-muted mt-3 small">Belum ada data prediksi</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="glass-panel text-center h-100">
+            <h5 class="mb-4 border-bottom border-secondary pb-2">Confusion Matrix (Training)</h5>
+            <div class="img-zoom-container">
+                <img src="{{ url_for('static', filename='results/confusion_matrix.png') }}" alt="Confusion Matrix" class="img-fluid rounded shadow-sm border border-secondary" onerror="this.src='https://via.placeholder.com/400x300?text=Confusion+Matrix+Not+Found'">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const chartLabels = {{ labels | tojson }};
+    const chartData = {{ counts | tojson }};
+    
+    // Generate warna secara dinamis
+    const backgroundColors = chartLabels.map((_, i) => `hsl(${(i * 360) / chartLabels.length}, 70%, 50%)`);
+
+    const ctx = document.getElementById('datasetChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                data: chartData,
+                backgroundColor: backgroundColors,
+                borderWidth: 0,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { 
+                    position: 'bottom',
+                    labels: { color: 'white', padding: 20 } 
+                }
+            },
+            cutout: '65%'
+        }
+    });
+</script>
+{% endblock %}

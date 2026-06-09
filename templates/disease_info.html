@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <h2 class="text-gradient">Katalog Penyakit Tanaman</h2>
+        <p class="text-muted">Informasi detail penyakit dan panduan penanganannya</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 border-success dashboard-card">
+            <h4 class="text-success">Healthy</h4>
+            <p class="small text-muted">Tanaman Sehat</p>
+            <p>Daun memiliki warna hijau merata, tidak ada bercak, tidak menggulung, dan tidak memiliki lesi jamur/bakteri.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Perawatan:</strong></p>
+            <ul class="small text-light">
+                <li>Beri pupuk berimbang.</li>
+                <li>Pantau kelembapan tanah secara rutin.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 dashboard-card">
+            <h4 class="text-warning">Bacterial Spot</h4>
+            <p class="small text-muted">Bercak Bakteri</p>
+            <p>Ditandai dengan bercak kecil, gelap, dan berminyak pada daun muda dan buah.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Buang daun yang terinfeksi.</li>
+                <li>Gunakan fungisida berbahan dasar tembaga (copper-based).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 dashboard-card">
+            <h4 class="text-warning">Early Blight</h4>
+            <p class="small text-muted">Bercak Daun Dini</p>
+            <p>Penyakit jamur yang ditandai dengan bercak coklat/hitam melingkar pada daun bagian bawah.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Gunakan fungisida berbasis klorotalonil.</li>
+                <li>Rotasi tanaman tiap tahun.</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 border-danger dashboard-card">
+            <h4 class="text-danger">Late Blight</h4>
+            <p class="small text-muted">Busuk Daun</p>
+            <p>Penyakit mematikan yang menyebar cepat, merusak daun dan buah. Daun akan terlihat bercak basah keabu-abuan.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Musnahkan tanaman yang terinfeksi.</li>
+                <li>Pastikan daun tetap kering saat penyiraman.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 dashboard-card">
+            <h4 class="text-warning">Leaf Mold</h4>
+            <p class="small text-muted">Jamur Daun</p>
+            <p>Bercak kuning pada permukaan atas daun, bagian bawah berjamur zaitun/cokelat.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Tingkatkan ventilasi udara dan kurangi kelembapan.</li>
+                <li>Hindari menyiram dari atas daun.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 dashboard-card">
+            <h4 class="text-warning">Septoria Leaf Spot</h4>
+            <p class="small text-muted">Bercak Daun Septoria</p>
+            <p>Bercak kecil melingkar berpusat abu-abu terang dengan tepi cokelat tua.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Buang daun yang sakit, gunakan mulsa di pangkal tanaman.</li>
+                <li>Semprotkan fungisida secara teratur.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 border-warning dashboard-card">
+            <h4 class="text-warning">Yellow Leaf Curl Virus</h4>
+            <p class="small text-muted">Virus Daun Keriting Kuning</p>
+            <p>Daun mengerut, menggulung ke atas, menguning di tepi, tanaman kerdil.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Kendalikan populasi kutu kebul (whitefly) menggunakan insektisida atau perangkap kuning.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 border-danger dashboard-card">
+            <h4 class="text-danger">Mosaic Virus</h4>
+            <p class="small text-muted">Virus Mosaik</p>
+            <p>Bercak belang kuning-hijau pada daun (mosaik), daun cacat dan tipis.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Tidak ada obat. Segera cabut dan musnahkan tanaman yang terinfeksi.</li>
+                <li>Cuci tangan/alat setelah kontak.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 dashboard-card">
+            <h4 class="text-warning">Spider Mites</h4>
+            <p class="small text-muted">Kutu Laba-Laba Tungau</p>
+            <p>Bintik kuning pucat pada daun, kadang terlihat jaring halus di bawah daun.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Gunakan akarisida, tingkatkan kelembapan sekitar tanaman.</li>
+                <li>Singkirkan daun yang terserang parah.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-panel h-100 dashboard-card">
+            <h4 class="text-warning">Target Spot</h4>
+            <p class="small text-muted">Bercak Target</p>
+            <p>Bercak berbentuk cincin seperti target (konsentris) berwarna cokelat.</p>
+            <hr class="border-secondary">
+            <p class="mb-1 text-success"><i class="fas fa-check-circle me-1"></i><strong>Penanganan:</strong></p>
+            <ul class="small text-light">
+                <li>Hindari penyiraman dari atas.</li>
+                <li>Pastikan sirkulasi udara baik, dan gunakan fungisida.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

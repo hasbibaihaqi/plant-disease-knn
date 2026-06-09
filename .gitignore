@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+
+# Database
+database.db
+
+# Uploads folder content
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Dataset (Usually very large, not pushed to git)
+dataset/
+
+# Large Model Files
+# Catatan: knn_model.pkl berukuran ~450MB, melebihi batas GitHub (100MB).
+# Model ini harus di-gitignore atau menggunakan Git LFS.
+models/knn_model.pkl
+
+# IDE / System files
+.vscode/
+.idea/
+.DS_Store
